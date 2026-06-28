@@ -1,0 +1,151 @@
+organization: SNGPL
+domain: Natural Gas
+# Official SNGPL complaint details. Name, Mobile, Location and an optional Photo are
+# collected automatically. The gas consumer number (on the gas bill) identifies the
+# connection. Gas leakage is a life-safety emergency, so it is kept short and fast.
+complaint_types:
+  - complaint_type: gas_leakage
+    label: Gas Leakage
+    description: Smell of gas or a suspected gas leak — an emergency requiring immediate safety action.
+    keywords: [leak, smell, gas leak, leakage, smell gas, boo, rasao, gas ki boo, emergency]
+    priority: Critical
+    emergency: true
+    self_help_en: EMERGENCY — evacuate immediately, do NOT switch anything on or off, open windows, and call the emergency helpline (1199) now.
+    self_help_ur: EMERGENCY — foran bahar niklein, koi switch on/off na karein, khirkiyan kholein, aur emergency helpline (1199) ko abhi call karein.
+    fields:
+      - name: address
+        label: Exact Location
+        data_type: text
+        validation: "min_length:5"
+        required: true
+        prompt_en: What is the exact location of the gas leak?
+        prompt_ur: Gas leak ki theek jagah kya hai?
+      - name: severity
+        label: Severity
+        data_type: choice
+        validation: "in:minor,moderate,severe"
+        required: true
+        choices: [minor, moderate, severe]
+        prompt_en: How strong is the smell? (minor / moderate / severe)
+        prompt_ur: Boo kitni tez hai? (minor / moderate / severe)
+      - name: consumer_no
+        label: Gas Consumer Number
+        data_type: text
+        validation: "optional"
+        required: false
+        prompt_en: Your SNGPL gas consumer number, if you have it handy? (optional)
+        prompt_ur: Aapka SNGPL gas consumer number, agar foran mil jaye? (optional)
+
+  - complaint_type: low_pressure
+    label: Low Gas Pressure
+    description: Low gas pressure or a weak flame, especially during cooking hours.
+    keywords: [pressure, low gas, flame, choola, kam gas, low pressure, halka flame]
+    priority: Medium
+    self_help_en: Note the times of day when the pressure is lowest for a faster diagnosis.
+    self_help_ur: Behtar tashkhees ke liye note karein ke din ke kin auqat mein pressure sab se kam hota hai.
+    fields:
+      - name: consumer_no
+        label: Gas Consumer Number
+        data_type: text
+        validation: "min_length:7"
+        required: true
+        prompt_en: What is your SNGPL gas consumer number? (printed on your bill)
+        prompt_ur: Aapka SNGPL gas consumer number kya hai? (bill par likha hota hai)
+      - name: address
+        label: Address / Area
+        data_type: text
+        validation: "min_length:5"
+        required: true
+        prompt_en: What is the address with low gas pressure?
+        prompt_ur: Kam gas pressure kis address par hai?
+      - name: duration
+        label: Duration
+        data_type: text
+        validation: "min_length:2"
+        required: true
+        prompt_en: At what times / how long does the pressure drop?
+        prompt_ur: Kin auqat mein / kitni dair pressure kam hota hai?
+
+  - complaint_type: gas_high_bill
+    label: High / Incorrect Gas Bill
+    description: Disputed, overbilled or unexpectedly high gas bill.
+    keywords: [bill, overbill, zyada gas bill, ghalat bill, billing, extra charges]
+    priority: Medium
+    self_help_en: Keep your consumer number and the disputed bill ready for review.
+    self_help_ur: Review ke liye apna consumer number aur mutnaza bill tayyar rakhein.
+    fields:
+      - name: consumer_no
+        label: Gas Consumer Number
+        data_type: text
+        validation: "min_length:7"
+        required: true
+        prompt_en: What is your SNGPL gas consumer number?
+        prompt_ur: Aapka SNGPL gas consumer number kya hai?
+      - name: billing_month
+        label: Billing Month
+        data_type: month
+        validation: "min_length:3"
+        required: true
+        prompt_en: Which billing month is disputed? (e.g. June 2026)
+        prompt_ur: Kis maheene ka bill mutnaza hai? (e.g. June 2026)
+      - name: disputed_amount
+        label: Disputed Amount (PKR)
+        data_type: number
+        validation: "min:1"
+        required: true
+        prompt_en: What is the disputed bill amount in PKR?
+        prompt_ur: Mutnaza bill ki raqam kitni hai (PKR)?
+
+  - complaint_type: gas_meter_fault
+    label: Faulty / Stuck Gas Meter
+    description: Gas meter is not working, stuck, running fast or damaged.
+    keywords: [meter, faulty, stuck, fast, damaged, kharab meter, gas meter, meter band]
+    priority: Medium
+    self_help_en: Note your meter number and whether the dials are moving abnormally.
+    self_help_ur: Apna meter number aur yeh ke dials ghair maamooli chal rahe hain, note karein.
+    fields:
+      - name: consumer_no
+        label: Gas Consumer Number
+        data_type: text
+        validation: "min_length:7"
+        required: true
+        prompt_en: What is your SNGPL gas consumer number?
+        prompt_ur: Aapka SNGPL gas consumer number kya hai?
+      - name: meter_issue
+        label: Meter Issue
+        data_type: choice
+        validation: "in:blank,running fast,stuck,damaged"
+        required: true
+        choices: [blank, running fast, stuck, damaged]
+        prompt_en: What is wrong with the meter? (blank / running fast / stuck / damaged)
+        prompt_ur: Meter mein kya kharabi hai? (blank / running fast / stuck / damaged)
+
+  - complaint_type: new_gas_connection
+    label: New Gas Connection
+    description: Request for a new domestic gas connection.
+    keywords: [new connection, naya connection, gas connection, application, new meter]
+    priority: Low
+    self_help_en: Keep your CNIC and property ownership/tenancy document ready for the application.
+    self_help_ur: Darkhwast ke liye apna CNIC aur property ki milkiyat/kiraye dari ki dastavez tayyar rakhein.
+    fields:
+      - name: cnic
+        label: Applicant CNIC
+        data_type: cnic
+        validation: "length:13"
+        required: true
+        prompt_en: Applicant's CNIC (13 digits)?
+        prompt_ur: Darkhwast guzar ka CNIC (13 hindse)?
+      - name: address
+        label: Property Address
+        data_type: text
+        validation: "min_length:5"
+        required: true
+        prompt_en: Full property address for the new gas connection?
+        prompt_ur: Naye gas connection ke liye property ka poora address?
+      - name: nearest_consumer_no
+        label: Nearby Consumer Number
+        data_type: text
+        validation: "optional"
+        required: false
+        prompt_en: A nearby existing SNGPL consumer number to help locate the area? (optional)
+        prompt_ur: Ilaqa pehchanne ke liye qareeb ka koi mojooda SNGPL consumer number? (optional)

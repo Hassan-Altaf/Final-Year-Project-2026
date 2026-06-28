@@ -1,0 +1,33 @@
+# --- Python ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Environment / secrets ---
+.env
+services/*/.env
+
+# --- Node / frontend (Phase 1) ---
+node_modules/
+dist/
+.vite/
+
+# --- Data / artifacts ---
+data/
+*.faiss
+*.index
+faiss_indexes/
+uploads/
+generated_pdfs/
+*.log
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

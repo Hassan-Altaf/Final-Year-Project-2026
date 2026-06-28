@@ -1,0 +1,125 @@
+organization: LWMC
+domain: Solid Waste
+# Official LWMC complaint details. Name, Mobile, Location and an optional Photo are
+# collected automatically. Solid-waste services are area-based, so there is no
+# consumer account number; the Town / Union Council (UC) helps route the complaint.
+complaint_types:
+  - complaint_type: garbage_not_collected
+    label: Garbage Not Collected
+    description: Household or street garbage has not been collected on schedule.
+    keywords: [garbage, trash, waste, kachra, collection, rubbish, nahi uthaya, safai]
+    priority: Medium
+    self_help_en: Note how many days collection has been missed for a faster response.
+    self_help_ur: Behtar response ke liye note karein ke kitne din se collection nahi hui.
+    fields:
+      - name: address
+        label: Address / Area
+        data_type: text
+        validation: "min_length:5"
+        required: true
+        prompt_en: What is the address where garbage was not collected?
+        prompt_ur: Kachra kis address se nahi uthaya gaya?
+      - name: town
+        label: Town / Union Council (UC)
+        data_type: text
+        validation: "min_length:2"
+        required: false
+        prompt_en: Which town or Union Council (UC) is this in? (optional)
+        prompt_ur: Yeh kis town ya Union Council (UC) mein hai? (optional)
+      - name: days_pending
+        label: Days Pending
+        data_type: number
+        validation: "min:1"
+        required: true
+        prompt_en: For how many days has it not been collected?
+        prompt_ur: Kitne din se kachra nahi uthaya gaya?
+
+  - complaint_type: overflowing_container
+    label: Overflowing Waste Container
+    description: A community waste container or bin is overflowing.
+    keywords: [container, bin, overflow, full, kachra kunda, bhara hua, kunda]
+    priority: Medium
+    self_help_en: Note the container's nearest landmark so the team can locate it.
+    self_help_ur: Team ko jagah dhoondne mein madad ke liye container ki qareebi nishani note karein.
+    fields:
+      - name: address
+        label: Container Location
+        data_type: text
+        validation: "min_length:5"
+        required: true
+        prompt_en: Where is the overflowing container?
+        prompt_ur: Bhara hua container kahan hai?
+      - name: days_pending
+        label: Days Pending
+        data_type: number
+        validation: "min:1"
+        required: false
+        prompt_en: For how many days has it been overflowing? (optional)
+        prompt_ur: Kitne din se bhara hua hai? (optional)
+
+  - complaint_type: illegal_dumping
+    label: Illegal Dumping
+    description: Illegal dumping of waste or debris at a public spot.
+    keywords: [dumping, dump, illegal, phenkna, malba, debris, ghair qanooni]
+    priority: Low
+    fields:
+      - name: address
+        label: Location
+        data_type: text
+        validation: "min_length:5"
+        required: true
+        prompt_en: Where is the illegal dumping happening?
+        prompt_ur: Ghair qanooni dumping kahan ho rahi hai?
+      - name: details
+        label: Details
+        data_type: longtext
+        validation: "min_length:5"
+        required: false
+        prompt_en: Briefly describe what is being dumped. (optional)
+        prompt_ur: Mukhtasar batayein kya phenka ja raha hai. (optional)
+
+  - complaint_type: dead_animal
+    label: Dead Animal Removal
+    description: A dead animal needs to be removed from a public area for hygiene.
+    keywords: [dead animal, carcass, mara janwar, hygiene, smell, mara hua janwar]
+    priority: High
+    self_help_en: Keep distance and keep children away until the team arrives.
+    self_help_ur: Team aane tak faasla rakhein aur bachon ko door rakhein.
+    fields:
+      - name: address
+        label: Location
+        data_type: text
+        validation: "min_length:5"
+        required: true
+        prompt_en: Where is the dead animal located?
+        prompt_ur: Mara hua janwar kahan hai?
+      - name: animal_type
+        label: Animal Type
+        data_type: text
+        validation: "optional"
+        required: false
+        prompt_en: What type of animal is it? (optional)
+        prompt_ur: Yeh kis qism ka janwar hai? (optional)
+
+  - complaint_type: sweeping_not_done
+    label: Street Not Swept
+    description: A street or public area has not been swept or cleaned on schedule.
+    keywords: [sweeping, sweep, not swept, jharu, safai nahi, street cleaning, gali safai]
+    priority: Low
+    self_help_en: Note how many days the street has been left unswept.
+    self_help_ur: Note karein ke kitne din se gali ki safai nahi hui.
+    fields:
+      - name: address
+        label: Address / Area
+        data_type: text
+        validation: "min_length:5"
+        required: true
+        prompt_en: Which street or area has not been swept?
+        prompt_ur: Kis gali ya ilaqe ki safai nahi hui?
+      - name: days_pending
+        label: Days Pending
+        data_type: number
+        validation: "min:1"
+        required: true
+        prompt_en: For how many days has it not been swept?
+        prompt_ur: Kitne din se safai nahi hui?

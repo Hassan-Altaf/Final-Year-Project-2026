@@ -1,0 +1,151 @@
+organization: WASA
+domain: Water & Sewerage
+# Official WASA complaint details. Name, Mobile, Location and an optional Photo are
+# collected automatically. The WASA consumer/connection number (on the water bill)
+# identifies a metered connection; area-based issues (sewerage, road leakage) do not
+# require it.
+complaint_types:
+  - complaint_type: no_water
+    label: No Water Supply
+    description: No water supply or completely dry taps in a home or area.
+    keywords: [no water, water supply, pani, supply band, dry, paani nahi, pani band]
+    priority: High
+    self_help_en: Check if your area has a scheduled supply timing before reporting.
+    self_help_ur: Report karne se pehle dekhein ke aapke ilaqe ka supply time to nahi.
+    fields:
+      - name: connection_no
+        label: WASA Consumer / Connection Number
+        data_type: text
+        validation: "min_length:6"
+        required: true
+        prompt_en: What is your WASA consumer / connection number? (printed on your water bill)
+        prompt_ur: Aapka WASA consumer / connection number kya hai? (pani ke bill par likha hota hai)
+      - name: address
+        label: Address / Area
+        data_type: text
+        validation: "min_length:5"
+        required: true
+        prompt_en: What is the address or area with no water?
+        prompt_ur: Pani kis address ya ilaqe mein nahi aa raha?
+      - name: duration
+        label: Duration
+        data_type: text
+        validation: "min_length:2"
+        required: true
+        prompt_en: How long has the water been off?
+        prompt_ur: Pani kitni dair se band hai?
+
+  - complaint_type: sewerage_overflow
+    label: Sewerage Overflow / Blockage
+    description: Overflowing gutter, blocked drain or sewerage backing up onto the street.
+    keywords: [sewer, sewerage, overflow, gutter, drain, blockage, gandapani, nikasi, choked]
+    priority: High
+    self_help_en: Keep the area clear and avoid contact with the overflow for hygiene.
+    self_help_ur: Mutasira jagah se faasla rakhein aur safai ke liye overflow se bachein.
+    fields:
+      - name: address
+        label: Address / Area
+        data_type: text
+        validation: "min_length:5"
+        required: true
+        prompt_en: Where is the sewerage overflow located?
+        prompt_ur: Gutter/sewerage overflow kahan hai?
+      - name: severity
+        label: Severity
+        data_type: choice
+        validation: "in:minor,moderate,severe"
+        required: true
+        choices: [minor, moderate, severe]
+        prompt_en: How severe is the overflow? (minor / moderate / severe)
+        prompt_ur: Overflow kitna shadeed hai? (minor / moderate / severe)
+      - name: duration
+        label: Duration
+        data_type: text
+        validation: "min_length:2"
+        required: false
+        prompt_en: How long has it been overflowing? (optional)
+        prompt_ur: Kitni dair se overflow ho raha hai? (optional)
+
+  - complaint_type: water_leakage
+    label: Water Line Leakage
+    description: Leaking or burst water supply line wasting water on the road.
+    keywords: [leak, leakage, burst, pipe, water line, pani zaya, leakage, line burst]
+    priority: Medium
+    self_help_en: Note a nearby landmark so the team can find the leak quickly.
+    self_help_ur: Team ko leak jaldi dhoondne mein madad ke liye qareebi nishani note karein.
+    fields:
+      - name: address
+        label: Address / Area
+        data_type: text
+        validation: "min_length:5"
+        required: true
+        prompt_en: Where is the water leaking?
+        prompt_ur: Pani kahan se leak ho raha hai?
+      - name: details
+        label: Details
+        data_type: longtext
+        validation: "min_length:5"
+        required: false
+        prompt_en: Briefly describe the leak (size, since when). (optional)
+        prompt_ur: Leak ki mukhtasar tafseel (kitna bara, kab se). (optional)
+
+  - complaint_type: contaminated_water
+    label: Contaminated / Dirty Water
+    description: Dirty, smelly or contaminated water coming from the supply.
+    keywords: [dirty water, contaminated, smell, muddy, gandda pani, ganda pani, badboo, mitti wala pani]
+    priority: High
+    self_help_en: Do not drink the water; boil before any use until resolved.
+    self_help_ur: Yeh pani na piyein; hal hone tak istemaal se pehle ubaal lein.
+    fields:
+      - name: connection_no
+        label: WASA Consumer / Connection Number
+        data_type: text
+        validation: "min_length:6"
+        required: true
+        prompt_en: What is your WASA consumer / connection number?
+        prompt_ur: Aapka WASA consumer / connection number kya hai?
+      - name: address
+        label: Address / Area
+        data_type: text
+        validation: "min_length:5"
+        required: true
+        prompt_en: What is the address receiving contaminated water?
+        prompt_ur: Ganda pani kis address par aa raha hai?
+      - name: severity
+        label: Severity
+        data_type: choice
+        validation: "in:minor,moderate,severe"
+        required: true
+        choices: [minor, moderate, severe]
+        prompt_en: How bad is the contamination? (minor / moderate / severe)
+        prompt_ur: Aludgi kitni shadeed hai? (minor / moderate / severe)
+
+  - complaint_type: water_high_bill
+    label: High / Incorrect Water Bill
+    description: Disputed, overbilled or unexpectedly high water and sanitation bill.
+    keywords: [bill, water bill, overbill, zyada bill, ghalat bill, billing, sewerage charges]
+    priority: Medium
+    self_help_en: Keep your consumer number and the disputed bill ready for review.
+    self_help_ur: Review ke liye apna consumer number aur mutnaza bill tayyar rakhein.
+    fields:
+      - name: connection_no
+        label: WASA Consumer / Connection Number
+        data_type: text
+        validation: "min_length:6"
+        required: true
+        prompt_en: What is your WASA consumer / connection number?
+        prompt_ur: Aapka WASA consumer / connection number kya hai?
+      - name: billing_month
+        label: Billing Month
+        data_type: month
+        validation: "min_length:3"
+        required: true
+        prompt_en: Which billing month is disputed? (e.g. June 2026)
+        prompt_ur: Kis maheene ka bill mutnaza hai? (e.g. June 2026)
+      - name: disputed_amount
+        label: Disputed Amount (PKR)
+        data_type: number
+        validation: "min:1"
+        required: true
+        prompt_en: What is the disputed bill amount in PKR?
+        prompt_ur: Mutnaza bill ki raqam kitni hai (PKR)?

@@ -1,0 +1,8 @@
+# API Gateway runtime dependencies.
+# cs_common (the shared library) is installed separately in editable mode by setup.
+fastapi>=0.110
+uvicorn[standard]>=0.29
+httpx>=0.27
+pydantic>=2.6
+pydantic-settings>=2.2
+pyjwt>=2.8

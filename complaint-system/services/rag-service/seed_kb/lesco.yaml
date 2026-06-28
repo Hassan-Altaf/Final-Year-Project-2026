@@ -1,0 +1,205 @@
+organization: LESCO
+domain: Electricity
+# Official LESCO complaint details. Every complaint also collects the consumer's
+# Name and Mobile number (added automatically by the conversation service), plus
+# Location and an optional Photo. The 14-digit Reference Number is the official
+# consumer identifier printed on every LESCO bill.
+complaint_types:
+  - complaint_type: power_failure
+    label: Power Failure / Outage
+    description: No electricity or a power outage affecting a home, street or area.
+    keywords: [power, outage, electricity, light, bijli, load shedding, no power, trip, bandish, bijli gul]
+    priority: High
+    self_help_en: Check your main breaker first — a tripped breaker is the most common cause.
+    self_help_ur: Pehle apna main breaker check karein — trip hua breaker sab se aam wajah hai.
+    fields:
+      - name: reference_no
+        label: Consumer Reference Number (14-digit)
+        data_type: text
+        validation: "length:14"
+        required: true
+        prompt_en: What is your 14-digit LESCO reference number? (printed on your bill)
+        prompt_ur: Aapka 14-hindson wala LESCO reference number kya hai? (bill par likha hota hai)
+      - name: address
+        label: Address / Area
+        data_type: text
+        validation: "min_length:5"
+        required: true
+        prompt_en: What is the complete address or area where the power is out?
+        prompt_ur: Bijli kis mukammal address ya ilaqe mein band hai?
+      - name: duration
+        label: Duration
+        data_type: text
+        validation: "min_length:2"
+        required: true
+        prompt_en: How long has the power been out?
+        prompt_ur: Bijli kitni dair se band hai?
+      - name: scope
+        label: Affected Area
+        data_type: choice
+        validation: "in:single house,a few houses,whole street,entire area"
+        required: true
+        choices: [single house, a few houses, whole street, entire area]
+        prompt_en: Is the outage in a single house, a few houses, a whole street, or the entire area?
+        prompt_ur: Bijli ek ghar, chand gharon, poori gali, ya poore ilaqe mein band hai?
+
+  - complaint_type: high_bill
+    label: High / Incorrect Bill
+    description: Billing dispute, overbilling or an unexpectedly high electricity bill.
+    keywords: [bill, overbill, amount, expensive, zyada bill, ghalat bill, billing, detected, extra units]
+    priority: Medium
+    self_help_en: Keep your reference number and a recent meter photo ready for a faster review.
+    self_help_ur: Reference number aur meter ki haali tasveer tayyar rakhein taake jaldi review ho.
+    fields:
+      - name: reference_no
+        label: Consumer Reference Number (14-digit)
+        data_type: text
+        validation: "length:14"
+        required: true
+        prompt_en: What is your 14-digit LESCO reference number?
+        prompt_ur: Aapka 14-hindson wala LESCO reference number kya hai?
+      - name: billing_month
+        label: Billing Month
+        data_type: month
+        validation: "min_length:3"
+        required: true
+        prompt_en: Which billing month is disputed? (e.g. June 2026)
+        prompt_ur: Kis maheene ka bill mutnaza hai? (e.g. June 2026)
+      - name: units_billed
+        label: Units Billed
+        data_type: number
+        validation: "min:1"
+        required: false
+        prompt_en: How many units were billed this month? (optional)
+        prompt_ur: Is maheene kitne units bill kiye gaye? (optional)
+      - name: disputed_amount
+        label: Disputed Amount (PKR)
+        data_type: number
+        validation: "min:1"
+        required: true
+        prompt_en: What is the disputed bill amount in PKR?
+        prompt_ur: Mutnaza bill ki raqam kitni hai (PKR)?
+
+  - complaint_type: meter_fault
+    label: Faulty / Stuck Meter
+    description: Electricity meter is not working, stuck, running fast or damaged.
+    keywords: [meter, faulty, stuck, fast, damaged, kharab meter, meter band, dead meter]
+    priority: Medium
+    self_help_en: Note your meter number and whether the display is blank or frozen.
+    self_help_ur: Apna meter number aur yeh ke display khali hai ya ruka hua, note karein.
+    fields:
+      - name: reference_no
+        label: Consumer Reference Number (14-digit)
+        data_type: text
+        validation: "length:14"
+        required: true
+        prompt_en: What is your 14-digit LESCO reference number?
+        prompt_ur: Aapka 14-hindson wala LESCO reference number kya hai?
+      - name: meter_issue
+        label: Meter Issue
+        data_type: choice
+        validation: "in:blank,running fast,stuck,damaged"
+        required: true
+        choices: [blank, running fast, stuck, damaged]
+        prompt_en: What is wrong with the meter? (blank / running fast / stuck / damaged)
+        prompt_ur: Meter mein kya kharabi hai? (blank / running fast / stuck / damaged)
+      - name: meter_number
+        label: Meter Number
+        data_type: text
+        validation: "optional"
+        required: false
+        prompt_en: What is the meter number, if visible? (optional)
+        prompt_ur: Meter number kya hai, agar nazar aa raha ho? (optional)
+
+  - complaint_type: voltage_fluctuation
+    label: Voltage Fluctuation
+    description: High or low voltage, flickering lights or damage to appliances.
+    keywords: [voltage, fluctuation, low voltage, high voltage, flicker, appliances, voltage problem, kam voltage]
+    priority: High
+    self_help_en: Unplug sensitive appliances until the voltage is stabilised.
+    self_help_ur: Voltage theek hone tak hassaas appliances ko unplug rakhein.
+    fields:
+      - name: reference_no
+        label: Consumer Reference Number (14-digit)
+        data_type: text
+        validation: "length:14"
+        required: true
+        prompt_en: What is your 14-digit LESCO reference number?
+        prompt_ur: Aapka 14-hindson wala LESCO reference number kya hai?
+      - name: address
+        label: Address / Area
+        data_type: text
+        validation: "min_length:5"
+        required: true
+        prompt_en: What is the address experiencing voltage problems?
+        prompt_ur: Voltage ka masla kis address par hai?
+      - name: severity
+        label: Severity
+        data_type: choice
+        validation: "in:minor,moderate,severe"
+        required: true
+        choices: [minor, moderate, severe]
+        prompt_en: How severe is it? (minor / moderate / severe)
+        prompt_ur: Kitna shadeed hai? (minor / moderate / severe)
+
+  - complaint_type: streetlight_fault
+    label: Streetlight Not Working
+    description: A street light or pole light is not working, flickering or broken.
+    keywords: [streetlight, street light, lamp, pole light, batti, road light, street lamp]
+    priority: Low
+    self_help_en: Note the nearest pole number or a landmark so the team can locate it.
+    self_help_ur: Team ko jagah dhoondne mein madad ke liye qareebi pole number ya nishani note karein.
+    fields:
+      - name: location
+        label: Location / Pole
+        data_type: text
+        validation: "min_length:5"
+        required: true
+        prompt_en: Where is the streetlight? (address or pole number)
+        prompt_ur: Streetlight kahan hai? (address ya pole number)
+      - name: issue
+        label: Issue
+        data_type: choice
+        validation: "in:not working,flickering,broken,stays on in daytime"
+        required: true
+        choices: [not working, flickering, broken, stays on in daytime]
+        prompt_en: "What's wrong? (not working / flickering / broken / stays on in daytime)"
+        prompt_ur: "Kya kharabi hai? (not working / flickering / broken / stays on in daytime)"
+
+  - complaint_type: new_connection
+    label: New Connection Request
+    description: Request for a new electricity connection or meter installation.
+    keywords: [new connection, meter installation, naya connection, application, new meter]
+    priority: Low
+    self_help_en: Keep your CNIC and property ownership/tenancy document ready for the application.
+    self_help_ur: Darkhwast ke liye apna CNIC aur property ki milkiyat/kiraye dari ki dastavez tayyar rakhein.
+    fields:
+      - name: cnic
+        label: Applicant CNIC
+        data_type: cnic
+        validation: "length:13"
+        required: true
+        prompt_en: Applicant's CNIC (13 digits)?
+        prompt_ur: Darkhwast guzar ka CNIC (13 hindse)?
+      - name: address
+        label: Property Address
+        data_type: text
+        validation: "min_length:5"
+        required: true
+        prompt_en: What is the full property address for the new connection?
+        prompt_ur: Naye connection ke liye property ka poora address kya hai?
+      - name: connection_type
+        label: Connection Type
+        data_type: choice
+        validation: "in:domestic,commercial,industrial,agricultural"
+        required: true
+        choices: [domestic, commercial, industrial, agricultural]
+        prompt_en: What type of connection? (domestic / commercial / industrial / agricultural)
+        prompt_ur: Kis qism ka connection? (domestic / commercial / industrial / agricultural)
+      - name: nearest_reference_no
+        label: Nearby Reference Number
+        data_type: text
+        validation: "optional"
+        required: false
+        prompt_en: A nearby existing LESCO reference number to help locate the area? (optional)
+        prompt_ur: Ilaqa pehchanne ke liye qareeb ka koi mojooda LESCO reference number? (optional)
